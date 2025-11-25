@@ -1,0 +1,391 @@
+/* 基础样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+    color: #333;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 30px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    font-weight: 300;
+}
+
+header p {
+    font-size: 1.1em;
+    opacity: 0.9;
+}
+
+.main-content {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 30px;
+    gap: 30px;
+}
+
+.input-section {
+    flex: 1;
+    min-width: 300px;
+    background: #f8f9fa;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #555;
+    font-size: 14px;
+}
+
+.form-group textarea {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 16px;
+    resize: vertical;
+    min-height: 120px;
+    transition: border-color 0.3s ease;
+}
+
+.form-group textarea:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.options-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.options-group select,
+.options-group input[type="range"],
+.options-group input[type="color"] {
+    padding: 8px 12px;
+    border: 2px solid #e9ecef;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.options-group input[type="range"] {
+    flex: 1;
+    max-width: 150px;
+}
+
+#fontSizeValue,
+#cardWidthValue,
+#cardHeightValue {
+    background: #667eea;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    min-width: 40px;
+    text-align: center;
+}
+
+.presets {
+    display: flex;
+    gap: 6px;
+}
+
+.preset-color {
+    width: 24px;
+    height: 24px;
+    border: 2px solid #ddd;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.preset-color:hover {
+    transform: scale(1.2);
+    border-color: #667eea;
+}
+
+.generate-btn {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.generate-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+}
+
+.preview-section {
+    flex: 1;
+    min-width: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.preview-section h3 {
+    margin-bottom: 20px;
+    color: #555;
+    font-size: 18px;
+}
+
+.card-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 25px;
+}
+
+.card {
+    width: 500px;
+    height: 600px;
+    background: white;
+    border-radius: 16px;
+    padding: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    border: 1px solid #f0f0f0;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+}
+
+.card p {
+    font-size: 24px;
+    line-height: 1.7;
+    text-align: center;
+    color: #333;
+    margin: 0;
+    word-wrap: break-word;
+    hyphens: auto;
+    max-width: 100%;
+    max-height: 100%;
+    overflow: auto;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+/* 为卡片添加更多样式变体 */
+.card.preset-清新文艺 {
+    background: #f8f9fa;
+}
+
+.card.preset-清新文艺 p {
+    color: #588157;
+}
+
+.card.preset-简约黑白 {
+    background: #ffffff;
+}
+
+.card.preset-简约黑白 p {
+    color: #333333;
+    font-family: "Georgia", serif !important;
+}
+
+.card.preset-温暖午后 {
+    background: #fff8e1;
+}
+
+.card.preset-温暖午后 p {
+    color: #d35400;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 15px;
+    width: 100%;
+}
+
+.action-btn {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.download {
+    background: #28a745;
+    color: white;
+}
+
+.download:hover {
+    background: #218838;
+    transform: translateY(-1px);
+}
+
+.copy {
+    background: #17a2b8;
+    color: white;
+}
+
+.copy:hover {
+    background: #138496;
+    transform: translateY(-1px);
+}
+
+/* 响应式设计 - 适配手机屏幕，特别是小红书、抖音等应用内显示 */
+@media (max-width: 768px) {
+    .main-content {
+        flex-direction: column;
+        padding: 15px;
+    }
+    
+    header h1 {
+        font-size: 1.8em;
+    }
+    
+    header p {
+        font-size: 0.95em;
+    }
+    
+    .input-section, .preview-section {
+        padding: 20px;
+    }
+    
+    .card {
+        width: 90vw;
+        height: 70vh;
+        max-height: 500px;
+        padding: 30px 20px;
+        min-height: 400px;
+    }
+    
+    .card p {
+        font-size: 20px;
+        line-height: 1.6;
+    }
+    
+    .form-group {
+        margin-bottom: 20px;
+    }
+    
+    .action-buttons {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .action-btn {
+        padding: 15px;
+    }
+}
+
+/* 针对小红书、抖音等应用内浏览器的优化 */
+@media (max-width: 500px) {
+    .card {
+        width: 95vw;
+        height: 60vh;
+        max-height: 400px;
+        padding: 25px 15px;
+    }
+    
+    .card p {
+        font-size: 18px;
+        line-height: 1.5;
+    }
+    
+    header h1 {
+        font-size: 1.6em;
+    }
+    
+    .options-group {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+    
+    .presets {
+        align-self: flex-start;
+    }
+}
+
+/* 动画效果 */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.container {
+    animation: fadeIn 0.6s ease-out;
+}
+
+/* 复制成功提示 */
+.copy-success {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #28a745;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    z-index: 1000;
+    animation: fadeIn 0.3s ease, fadeOut 0.5s ease 2.5s forwards;
+}
+
+@keyframes fadeOut {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
